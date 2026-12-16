@@ -1,0 +1,123 @@
+Yeni yontem: kc10; referanslar: ['ky', 'agirlik', 'greedy']; DAG tohumlari: [0]; tohum basina 18 (gun, rho) x 4 yontem; denetimler gecti.
+Fark = (yeni - referans) / referans, her kosuda; sonra pencereler arasinda medyan. + = yeni yontem daha kotu.
+Uzaklik satirlari saniye farki (referans uzakligi 0 olabilir). 'iyi pencere' esitlikleri saymaz.
+
+== kc10 - ky (%; tohum basina pencereler arasi medyan; [tohumlar arasi en kucuk, en buyuk]) ==
+  rho  olcut               t0              aralik    iyi pencere (t basina)
+  0.8  ia medyan        -0.8%        [-0.8, -0.8]                    5 (/6)
+  0.8  ia P95           +0.0%        [+0.0, +0.0]                    1 (/6)
+  0.8  ia ort           -0.1%        [-0.1, -0.1]                    4 (/6)
+  0.8  is ort           -0.0%        [-0.0, -0.0]                    3 (/6)
+  0.8  is medyan        -0.0%        [-0.0, -0.0]                    3 (/6)
+  0.8  is P95           -0.0%        [-0.0, -0.0]                    3 (/6)
+  0.8  uzaklik med (sn)       -0            [-0, -0]                    4 (/6)
+  0.8  uzaklik ort (sn)      -22          [-22, -22]                    4 (/6)
+  1.2  ia medyan        -0.1%        [-0.1, -0.1]                    3 (/6)
+  1.2  ia P95           -0.0%        [-0.0, -0.0]                    3 (/6)
+  1.2  ia ort           -0.5%        [-0.5, -0.5]                    5 (/6)
+  1.2  is ort           -0.4%        [-0.4, -0.4]                    5 (/6)
+  1.2  is medyan        -0.2%        [-0.2, -0.2]                    3 (/6)
+  1.2  is P95           -0.2%        [-0.2, -0.2]                    3 (/6)
+  1.2  uzaklik med (sn)       -2            [-2, -2]                    4 (/6)
+  1.2  uzaklik ort (sn)     -229        [-229, -229]                    5 (/6)
+  2.0  ia medyan        -0.8%        [-0.8, -0.8]                    4 (/6)
+  2.0  ia P95           -0.0%        [-0.0, -0.0]                    3 (/6)
+  2.0  ia ort           -0.2%        [-0.2, -0.2]                    5 (/6)
+  2.0  is ort           +0.0%        [+0.0, +0.0]                    3 (/6)
+  2.0  is medyan        -1.2%        [-1.2, -1.2]                    5 (/6)
+  2.0  is P95           -0.1%        [-0.1, -0.1]                    4 (/6)
+  2.0  uzaklik med (sn)     -141        [-141, -141]                    5 (/6)
+  2.0  uzaklik ort (sn)     -132        [-132, -132]                    5 (/6)
+  Pencere bazinda, kc10'nin ky'den iyi oldugu tohum sayisi (/1), ana olcutler:
+    rho  olcut              93     119     211     274     295     331
+    0.8  ia medyan         1/1     1/1     0/1     1/1     1/1     1/1
+    0.8  ia P95            0/1     0/1     1/1     0/1     0/1     0/1
+    1.2  ia medyan         1/1     0/1     1/1     0/1     1/1     0/1
+    1.2  ia P95            0/1     1/1     1/1     0/1     1/1     0/1
+    2.0  ia medyan         1/1     0/1     1/1     1/1     1/1     0/1
+    2.0  ia P95            0/1     1/1     1/1     1/1     0/1     0/1
+
+== kc10 - agirlik (%; tohum basina pencereler arasi medyan; [tohumlar arasi en kucuk, en buyuk]) ==
+  rho  olcut               t0              aralik    iyi pencere (t basina)
+  0.8  ia medyan        -2.9%        [-2.9, -2.9]                    5 (/6)
+  0.8  ia P95           -0.4%        [-0.4, -0.4]                    4 (/6)
+  0.8  ia ort           -0.5%        [-0.5, -0.5]                    6 (/6)
+  0.8  is ort           -0.6%        [-0.6, -0.6]                    5 (/6)
+  0.8  is medyan        -3.2%        [-3.2, -3.2]                    5 (/6)
+  0.8  is P95           -2.1%        [-2.1, -2.1]                    5 (/6)
+  0.8  uzaklik med (sn)       -1            [-1, -1]                    4 (/6)
+  0.8  uzaklik ort (sn)     -123        [-123, -123]                    6 (/6)
+  1.2  ia medyan        -2.2%        [-2.2, -2.2]                    4 (/6)
+  1.2  ia P95           -2.2%        [-2.2, -2.2]                    4 (/6)
+  1.2  ia ort           -0.1%        [-0.1, -0.1]                    3 (/6)
+  1.2  is ort           -0.8%        [-0.8, -0.8]                    3 (/6)
+  1.2  is medyan        -2.6%        [-2.6, -2.6]                    4 (/6)
+  1.2  is P95           -2.6%        [-2.6, -2.6]                    5 (/6)
+  1.2  uzaklik med (sn)       -2            [-2, -2]                    3 (/6)
+  1.2  uzaklik ort (sn)     -170        [-170, -170]                    3 (/6)
+  2.0  ia medyan        +2.6%        [+2.6, +2.6]                    3 (/6)
+  2.0  ia P95           +0.0%        [+0.0, +0.0]                    2 (/6)
+  2.0  ia ort           +1.7%        [+1.7, +1.7]                    3 (/6)
+  2.0  is ort           -0.5%        [-0.5, -0.5]                    4 (/6)
+  2.0  is medyan        +1.3%        [+1.3, +1.3]                    3 (/6)
+  2.0  is P95           -0.7%        [-0.7, -0.7]                    4 (/6)
+  2.0  uzaklik med (sn)       +0            [+0, +0]                    3 (/6)
+  2.0  uzaklik ort (sn)     +716        [+716, +716]                    3 (/6)
+  Pencere bazinda, kc10'nin agirlik'den iyi oldugu tohum sayisi (/1), ana olcutler:
+    rho  olcut              93     119     211     274     295     331
+    0.8  ia medyan         1/1     0/1     1/1     1/1     1/1     1/1
+    0.8  ia P95            0/1     1/1     1/1     0/1     1/1     1/1
+    1.2  ia medyan         1/1     0/1     1/1     0/1     1/1     1/1
+    1.2  ia P95            0/1     1/1     1/1     0/1     1/1     1/1
+    2.0  ia medyan         1/1     0/1     0/1     0/1     1/1     1/1
+    2.0  ia P95            0/1     0/1     0/1     0/1     1/1     1/1
+
+== kc10 - greedy (%; tohum basina pencereler arasi medyan; [tohumlar arasi en kucuk, en buyuk]) ==
+  rho  olcut               t0              aralik    iyi pencere (t basina)
+  0.8  ia medyan        -0.1%        [-0.1, -0.1]                    3 (/6)
+  0.8  ia P95           -0.9%        [-0.9, -0.9]                    4 (/6)
+  0.8  ia ort           -0.5%        [-0.5, -0.5]                    5 (/6)
+  0.8  is ort           -3.3%        [-3.3, -3.3]                    5 (/6)
+  0.8  is medyan        -1.2%        [-1.2, -1.2]                    3 (/6)
+  0.8  is P95           -2.5%        [-2.5, -2.5]                    6 (/6)
+  0.8  uzaklik med (sn)       -0            [-0, -0]                    3 (/6)
+  0.8  uzaklik ort (sn)     -163        [-163, -163]                    5 (/6)
+  1.2  ia medyan        +3.1%        [+3.1, +3.1]                    2 (/6)
+  1.2  ia P95           -2.6%        [-2.6, -2.6]                    4 (/6)
+  1.2  ia ort           -0.2%        [-0.2, -0.2]                    3 (/6)
+  1.2  is ort           -3.6%        [-3.6, -3.6]                    4 (/6)
+  1.2  is medyan        +1.8%        [+1.8, +1.8]                    3 (/6)
+  1.2  is P95           -3.8%        [-3.8, -3.8]                    4 (/6)
+  1.2  uzaklik med (sn)     +285        [+285, +285]                    3 (/6)
+  1.2  uzaklik ort (sn)      -69          [-69, -69]                    3 (/6)
+  2.0  ia medyan       +19.7%      [+19.7, +19.7]                    2 (/6)
+  2.0  ia P95           -5.8%        [-5.8, -5.8]                    4 (/6)
+  2.0  ia ort           +1.4%        [+1.4, +1.4]                    2 (/6)
+  2.0  is ort           -4.5%        [-4.5, -4.5]                    4 (/6)
+  2.0  is medyan        +7.7%        [+7.7, +7.7]                    1 (/6)
+  2.0  is P95           -3.9%        [-3.9, -3.9]                    4 (/6)
+  2.0  uzaklik med (sn)   +1,304    [+1,304, +1,304]                    0 (/6)
+  2.0  uzaklik ort (sn)   +1,619    [+1,619, +1,619]                    2 (/6)
+  Pencere bazinda, kc10'nin greedy'den iyi oldugu tohum sayisi (/1), ana olcutler:
+    rho  olcut              93     119     211     274     295     331
+    0.8  ia medyan         0/1     0/1     0/1     1/1     1/1     1/1
+    0.8  ia P95            0/1     1/1     1/1     1/1     1/1     0/1
+    1.2  ia medyan         0/1     0/1     0/1     0/1     1/1     1/1
+    1.2  ia P95            1/1     1/1     1/1     0/1     1/1     0/1
+    2.0  ia medyan         0/1     0/1     1/1     0/1     1/1     0/1
+    2.0  ia P95            1/1     0/1     1/1     0/1     1/1     1/1
+
+== Duzeyler (tohum 0..; pencereler arasi medyan, sn) ==
+  rho  yontem       ia med     ia P95    is ort   is med  kuyruk ort  oncul ort
+  0.8  kc10            476    131,223    19,449      208         132      8,516
+  0.8  ky              480    131,054    19,485      208         266      8,527
+  0.8  agirlik         480    131,591    19,971      211         287      9,317
+  0.8  greedy          480    136,809    20,139      209       1,019      9,644
+  1.2  kc10          1,217    149,395    22,704      745         528     10,092
+  1.2  ky            1,210    153,930    22,674      740         910     10,103
+  1.2  agirlik         725    146,758    22,543      358         976     10,908
+  1.2  greedy          721    153,669    22,921      367       2,270     11,255
+  2.0  kc10         17,054    181,179    39,268    9,935       6,003     16,434
+  2.0  ky           17,540    179,520    39,152   10,034       5,986     16,319
+  2.0  agirlik      13,996    186,371    36,220   10,176       4,251     17,613
+  2.0  greedy       14,216    197,869    37,609    9,272       6,456     18,141

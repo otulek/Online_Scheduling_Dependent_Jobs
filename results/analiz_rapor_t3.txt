@@ -1,0 +1,256 @@
+== 1. Denetimler ==
+gorev: 72; girdiler ayni (is kumesi, gelis, gercek sure, tahmin): 72/72; ortalamalar simulator ozetleriyle ayni: 72/72
+  Not: S0 baska bir DAG tohumuyla kaydedilmis; S0'in is akisi olcutleri DAG tohumu 3 eslemesine gore yeniden hesaplandi ve S0 icin yalniz is basina ortalama akis karsilastirildi.
+  LB = 0 olan is akisi (orandan disarida): S0 0, S2 0 (butun gorevler toplami)
+
+== 2. S2 - S0 (%, her kosuda eslestirilmis fark; pencereler arasinda medyan; + = S2 daha kotu) ==
+-- is basina akis
+  rho  yontem            ortalama           medyan              P95
+  0.8  agirlik             +31.4%           +34.4%           +25.6%
+  0.8  exact               +30.9%           +32.9%           +25.0%
+  0.8  fcfs                +31.8%           +31.8%           +26.2%
+  0.8  greedy              +34.8%           +33.5%           +28.7%
+  1.2  agirlik             +11.0%           +24.0%           +27.0%
+  1.2  exact               +12.6%           +19.5%           +27.2%
+  1.2  fcfs                +14.0%           +12.6%           +25.3%
+  1.2  greedy              +11.1%           +15.9%           +29.5%
+  2.0  agirlik             -11.4%           -33.5%            +9.4%
+  2.0  exact               -10.7%           -32.4%            +8.2%
+  2.0  fcfs                 -0.6%           -31.2%           +11.3%
+  2.0  greedy               +8.9%           -32.2%            +9.8%
+-- is basina akis, cok dugumlu is akislarindaki isler
+  rho  yontem            ortalama           medyan              P95
+  0.8  agirlik             +59.6%           +75.4%           +61.6%
+  0.8  exact               +59.4%           +73.4%           +56.6%
+  0.8  fcfs                +56.3%           +69.5%           +55.5%
+  0.8  greedy              +60.0%           +69.5%           +54.3%
+  1.2  agirlik             +30.9%           +44.3%           +53.5%
+  1.2  exact               +34.4%           +39.0%           +52.9%
+  1.2  fcfs                +33.7%           +42.7%           +53.4%
+  1.2  greedy              +34.9%           +43.3%           +53.1%
+  2.0  agirlik              -2.3%           -32.2%           +30.0%
+  2.0  exact                -1.8%           -31.6%           +29.3%
+  2.0  fcfs                +10.3%           -27.8%           +34.7%
+  2.0  greedy              +31.1%           -31.3%           +29.3%
+-- is akisi akis suresi (cok dugumlu)
+  rho  yontem            ortalama           medyan              P95
+  0.8  agirlik             +62.4%           +66.1%           +73.7%
+  0.8  exact               +62.2%           +72.4%           +80.0%
+  0.8  fcfs                +59.3%           +70.2%           +75.8%
+  0.8  greedy              +62.9%           +69.3%           +76.7%
+  1.2  agirlik             +24.7%           +35.7%           +58.0%
+  1.2  exact               +27.0%           +37.5%           +77.8%
+  1.2  fcfs                +27.6%           +45.4%           +77.7%
+  1.2  greedy              +28.6%           +41.7%           +77.6%
+  2.0  agirlik              +0.6%           -32.8%           +21.0%
+  2.0  exact                +1.1%           -32.4%           +21.0%
+  2.0  fcfs                 +8.2%           -27.1%           +23.7%
+  2.0  greedy              +19.3%           -33.0%           +24.7%
+
+== 3. Ortalama ile P95 ters yonde (pencere x yontem sayisi; tohum 0) ==
+  is basina akis         rho 0.8 : ortalama iyilesir, P95 kotulesir  0/24 | ortalama kotulesir, P95 iyilesir  0/24
+  is basina akis         rho 1.2 : ortalama iyilesir, P95 kotulesir  8/24 | ortalama kotulesir, P95 iyilesir  0/24
+  is basina akis         rho 2.0 : ortalama iyilesir, P95 kotulesir 11/24 | ortalama kotulesir, P95 iyilesir  0/24
+  is akisi akis suresi   rho 0.8 : ortalama iyilesir, P95 kotulesir  0/24 | ortalama kotulesir, P95 iyilesir  0/24
+  is akisi akis suresi   rho 1.2 : ortalama iyilesir, P95 kotulesir  4/24 | ortalama kotulesir, P95 iyilesir  0/24
+  is akisi akis suresi   rho 2.0 : ortalama iyilesir, P95 kotulesir  8/24 | ortalama kotulesir, P95 iyilesir  0/24
+
+== 4. Alt sinir ve alt sinira uzaklik (cok dugumlu is akislari; pencereler arasinda medyan) ==
+  LB iyimser bir alt sinirdir (en hizli VM, rekabet yok). Uzaklik 'cizelgeleyicinin hatasi' degildir.
+  S0'da LB kenarsizdir (en uzun tek is), S2'de en uzun yoldur: F/LB iki senaryoda farkli sinirlara gore.
+  'uzaklik med' = her pencerenin icindeki medyan; tabloda bunlarin pencereler arasi medyani.
+  rho  yontem     LB ort S0  LB ort S2  uzaklik ort S0       S2  uzaklik med S0       S2  uzaklik P95 S0        S2  F/LB med S0     S2
+  0.8  agirlik        9,430     22,607           5,341    3,495             494       19          29,124    21,724         1.67   1.33
+  0.8  exact          9,430     22,607           5,330    3,500             431       17          28,936    20,442         1.67   1.33
+  0.8  fcfs           9,430     22,607           5,698    3,505           1,059       15          27,898    23,175         1.67   1.33
+  0.8  greedy         9,430     22,607           5,339    3,585             418       17          28,902    23,162         1.70   1.33
+  1.2  agirlik        9,430     22,607          13,551    6,099           1,766      244          47,952    34,895         2.78   1.76
+  1.2  exact          9,430     22,607          12,855    6,097           1,969      233          47,505    36,539         2.81   1.76
+  1.2  fcfs           9,430     22,607          12,930    6,471           1,528      264          48,508    40,537         2.83   1.73
+  1.2  greedy         9,430     22,607          13,384    6,371           1,530      213          46,472    38,652         2.83   1.75
+  2.0  agirlik        9,430     22,607          30,695   18,211          10,391    3,407          94,318    83,652         7.12   2.66
+  2.0  exact          9,430     22,607          30,427   18,427          11,829    3,116          94,277    83,136         7.02   2.04
+  2.0  fcfs           9,430     22,607          26,993   19,105           4,081    2,091          81,880    77,427         5.86   2.04
+  2.0  greedy         9,430     22,607          25,007   20,049           4,075    2,110          94,089    82,274         6.04   2.02
+  Uzakligin S2'de kuculdugu kosu sayisi (ortalama / medyan / P95):
+    rho 0.8: 22/24, 16/24, 17/24
+    rho 1.2: 20/24, 16/24, 20/24
+    rho 2.0: 20/24, 20/24, 17/24
+
+== 5. Bekleme bilesenleri (is basina ortalama, sn; her kosuda hesaplanip pencereler arasinda medyan) ==
+  rho  yontem     S0 kuyruk  S0 toplam   S2 oncul  S2 kuyruk  S2 toplam  S0 calisma  S2 calisma
+  0.8  agirlik        1,210      1,210      9,166        200      9,647      13,724      12,310
+  0.8  exact          1,649      1,649      9,071        204      9,530      13,735      12,320
+  0.8  fcfs           2,727      2,727      9,142        620      9,783      13,704      12,261
+  0.8  greedy         2,397      2,397      9,296        945     10,314      13,659      12,200
+  1.2  agirlik        7,236      7,236     10,806      1,005     12,039      15,026      13,386
+  1.2  exact          7,318      7,318     10,901      1,202     12,267      14,906      13,398
+  1.2  fcfs           8,551      8,551     10,986      2,613     13,038      14,818      13,360
+  1.2  greedy         7,983      7,983     11,149      2,476     13,118      14,722      13,232
+  2.0  agirlik       19,853     19,853     17,387      4,522     25,589      15,998      14,702
+  2.0  exact         19,447     19,447     17,563      4,874     26,055      16,026      14,724
+  2.0  fcfs          19,112     19,112     20,069      8,153     33,048      15,873      14,614
+  2.0  greedy        16,884     16,884     17,683      6,739     26,592      15,134      14,146
+  Eslestirilmis degisim S2 - S0 (%; pencereler arasinda medyan [en kucuk, en buyuk]):
+    0.8  agirlik   toplam bekleme +1568.2% [+27.8, +7638.5]   calisma   -5.3% [-23.9, -3.2]
+    0.8  exact     toplam bekleme +1194.7% [+24.3, +7563.7]   calisma   -5.2% [-23.9, -3.3]
+    0.8  fcfs      toplam bekleme  +669.8% [+29.5, +7100.5]   calisma   -5.6% [-24.0, -3.0]
+    0.8  greedy    toplam bekleme  +952.3% [+27.8, +6155.9]   calisma   -6.7% [-24.0, -3.0]
+    1.2  agirlik   toplam bekleme  +123.8% [-37.3, +3533.9]   calisma   -8.0% [-12.8, -1.1]
+    1.2  exact     toplam bekleme  +180.8% [-37.6, +3380.5]   calisma   -7.8% [-12.6, -1.3]
+    1.2  fcfs      toplam bekleme  +133.3% [-52.2, +3635.0]   calisma   -8.5% [-12.6, -3.7]
+    1.2  greedy    toplam bekleme   +86.1% [-41.8, +3281.5]   calisma   -9.1% [-13.3, -3.9]
+    2.0  agirlik   toplam bekleme   -13.2% [-45.0, +2202.7]   calisma   -6.6% [-13.8, -2.3]
+    2.0  exact     toplam bekleme   -12.3% [-44.0, +1266.7]   calisma   -6.6% [-12.8, -2.5]
+    2.0  fcfs      toplam bekleme   +10.0% [-38.9, +575.2]   calisma   -7.5% [-12.5, -4.3]
+    2.0  greedy    toplam bekleme   +76.6% [-45.5, +572.5]   calisma   -6.5% [-12.6, -4.3]
+
+== 6. Hazir kuyruk (iki senaryoda ayni araliklar; pencereler arasinda medyan) ==
+  gelis = ilk gelisin gun basindan itibaren gelis penceresi; ortak = ayni baslangictan iki senaryonun son
+  baslamasinin buyugune kadar. ortalama = alan / aralik. Alan: is x saat.
+  rho  yontem    ort gelis S0      S2  ort ortak S0      S2  en buyuk S0      S2    alan S0        S2
+  0.8  agirlik           56.2    16.8           4.5     1.0          722     168      1,885       416
+  0.8  exact             60.8    16.0           5.4     0.9          720     184      2,373       413
+  0.8  fcfs             106.3    27.6           9.2     2.4          856     221      4,022       958
+  0.8  greedy            70.7    28.6           6.7    10.1          806     228      3,174     1,717
+  1.2  agirlik          283.8    49.2          74.8     6.5        1,124     499     14,048     1,904
+  1.2  exact            263.1    40.7          74.2     7.3        1,184     508     13,206     1,861
+  1.2  fcfs             280.4    70.3          97.4    10.2        1,196     633     15,825     4,987
+  1.2  greedy           310.6    81.7          79.7    16.5        1,358     678     15,982     4,751
+  2.0  agirlik          781.9   146.6         192.8    47.5        3,867     886     46,258     8,562
+  2.0  exact            772.1   131.3         194.3    50.5        3,813     786     44,743     9,377
+  2.0  fcfs             478.1   161.0         265.6    78.3        2,642     728     39,850    13,705
+  2.0  greedy           411.8   170.0         177.1    65.1        2,244     750     30,690    12,569
+
+== 7. Pencere bazinda ==
+  -- S2'nin is basina ortalama akista daha iyi oldugu pencereler
+    rho 0.8 agirlik  0/6: []
+    rho 0.8 exact    0/6: []
+    rho 0.8 fcfs     0/6: []
+    rho 0.8 greedy   0/6: []
+    rho 1.2 agirlik  2/6: [274, 295]
+    rho 1.2 exact    2/6: [274, 295]
+    rho 1.2 fcfs     2/6: [274, 295]
+    rho 1.2 greedy   2/6: [274, 295]
+    rho 2.0 agirlik  4/6: [119, 274, 295, 331]
+    rho 2.0 exact    4/6: [119, 274, 295, 331]
+    rho 2.0 fcfs     3/6: [119, 274, 295]
+    rho 2.0 greedy   3/6: [119, 274, 295]
+  -- Yontemlerin ECT'ye gore farki (%; medyan [en kucuk, en buyuk]; ECT'den iyi pencere sayisi)
+    S0 rho 0.8 agirlik  is basina ort    -0.2% [-4.1, +0.2] 5/6
+    S0 rho 1.2 agirlik  is basina ort    -1.6% [-4.2, +0.8] 5/6
+    S0 rho 2.0 agirlik  is basina ort    -0.0% [-4.0, +45.7] 3/6
+    S0 rho 0.8 agirlik  is akisi ort     +0.2% [-0.4, +1.3] 3/6
+    S0 rho 1.2 agirlik  is akisi ort     +0.5% [-2.0, +1.0] 1/6
+    S0 rho 2.0 agirlik  is akisi ort     +2.9% [+0.1, +37.1] 0/6
+    S0 rho 0.8 agirlik  is akisi med     +3.6% [-1.9, +28.3] 2/6
+    S0 rho 1.2 agirlik  is akisi med     -1.4% [-13.3, +25.0] 4/6
+    S0 rho 2.0 agirlik  is akisi med     +1.4% [-4.0, +7021.4] 2/6
+    S0 rho 0.8 exact    is basina ort    +0.1% [-2.6, +0.9] 2/6
+    S0 rho 1.2 exact    is basina ort    -2.0% [-5.7, +0.5] 5/6
+    S0 rho 2.0 exact    is basina ort    -0.3% [-3.4, +41.4] 4/6
+    S0 rho 0.8 exact    is akisi ort     -0.0% [-1.6, +1.9] 3/6
+    S0 rho 1.2 exact    is akisi ort     -0.4% [-4.0, +1.1] 4/6
+    S0 rho 2.0 exact    is akisi ort     +1.8% [-0.9, +36.7] 1/6
+    S0 rho 0.8 exact    is akisi med     -1.2% [-4.2, +7.2] 4/6
+    S0 rho 1.2 exact    is akisi med     -0.9% [-13.3, +21.7] 3/6
+    S0 rho 2.0 exact    is akisi med     +0.4% [-6.6, +6736.2] 2/6
+    S0 rho 0.8 fcfs     is basina ort    +0.2% [-0.2, +4.3] 2/6
+    S0 rho 1.2 fcfs     is basina ort    +0.1% [-2.5, +13.4] 3/6
+    S0 rho 2.0 fcfs     is basina ort   +13.5% [-1.6, +28.9] 2/6
+    S0 rho 0.8 fcfs     is akisi ort     -0.8% [-2.8, +4.0] 5/6
+    S0 rho 1.2 fcfs     is akisi ort     -0.7% [-6.5, +13.2] 3/6
+    S0 rho 2.0 fcfs     is akisi ort     +7.2% [-3.5, +48.1] 3/6
+    S0 rho 0.8 fcfs     is akisi med     -1.3% [-4.2, +298.7] 3/6
+    S0 rho 1.2 fcfs     is akisi med     +0.2% [-20.0, +23.9] 2/6
+    S0 rho 2.0 fcfs     is akisi med     +9.1% [-3.5, +42.8] 2/6
+    S2 rho 0.8 agirlik  is basina ort    -0.6% [-6.4, +0.1] 4/6
+    S2 rho 1.2 agirlik  is basina ort    -2.6% [-8.3, -0.1] 6/6
+    S2 rho 2.0 agirlik  is basina ort    -3.9% [-6.5, +1.2] 5/6
+    S2 rho 0.8 agirlik  is akisi ort     -0.3% [-8.0, +3.3] 3/6
+    S2 rho 1.2 agirlik  is akisi ort     -0.8% [-6.9, +4.5] 3/6
+    S2 rho 2.0 agirlik  is akisi ort     +0.5% [-5.2, +2.8] 3/6
+    S2 rho 0.8 agirlik  is akisi med     +1.2% [-6.2, +12.8] 3/6
+    S2 rho 1.2 agirlik  is akisi med     +3.2% [-5.3, +13.4] 1/6
+    S2 rho 2.0 agirlik  is akisi med     +4.3% [-7.9, +265.5] 1/6
+    S2 rho 0.8 exact    is basina ort    -0.6% [-8.1, -0.1] 6/6
+    S2 rho 1.2 exact    is basina ort    -2.6% [-6.3, +0.1] 5/6
+    S2 rho 2.0 exact    is basina ort    -2.2% [-6.3, +2.2] 5/6
+    S2 rho 0.8 exact    is akisi ort     -0.3% [-9.8, +2.8] 4/6
+    S2 rho 1.2 exact    is akisi ort     -0.8% [-6.5, +2.5] 4/6
+    S2 rho 2.0 exact    is akisi ort     +1.5% [-4.1, +4.7] 2/6
+    S2 rho 0.8 exact    is akisi med     +0.5% [-4.2, +13.0] 2/6
+    S2 rho 1.2 exact    is akisi med     +0.6% [-3.5, +14.5] 2/6
+    S2 rho 2.0 exact    is akisi med     +4.9% [-4.3, +19.0] 1/6
+    S2 rho 0.8 fcfs     is basina ort    -0.3% [-5.7, +1.8] 4/6
+    S2 rho 1.2 fcfs     is basina ort    +0.0% [-3.2, +1.2] 3/6
+    S2 rho 2.0 fcfs     is basina ort    +0.8% [-4.1, +36.2] 3/6
+    S2 rho 0.8 fcfs     is akisi ort     -0.3% [-7.0, +0.9] 3/6
+    S2 rho 1.2 fcfs     is akisi ort     -1.5% [-6.1, +0.6] 3/6
+    S2 rho 2.0 fcfs     is akisi ort     -1.0% [-3.8, +26.9] 4/6
+    S2 rho 0.8 fcfs     is akisi med     -1.6% [-5.5, +0.0] 4/6
+    S2 rho 1.2 fcfs     is akisi med     -0.7% [-15.8, +68.4] 4/6
+    S2 rho 2.0 fcfs     is akisi med     +2.0% [-15.5, +110.4] 3/6
+
+== 8. Ek betimleme: S2'de LB'si en buyuk %1 is akisi iki senaryodan cikarilinca ==
+  Bu, o isler hic gelmeseydi olusacak sonuc DEGILDIR (cizelge ayni; yalniz olcumden cikarildi).
+-- S2 - S0 (%; pencereler arasinda medyan), cikarilmis
+  rho  yontem              is ort           is med           is P95           ia ort           ia med           ia P95
+  0.8  agirlik             +21.7%           +34.1%           +18.8%           +46.8%           +64.5%           +66.1%
+  0.8  exact               +21.2%           +31.8%           +16.6%           +46.4%           +68.7%           +67.8%
+  0.8  fcfs                +22.0%           +31.2%           +16.9%           +44.8%           +68.7%           +66.7%
+  0.8  greedy              +25.7%           +32.9%           +15.6%           +48.5%           +68.7%           +64.4%
+  1.2  agirlik              +4.9%           +21.3%           +11.4%           +13.4%           +35.6%           +57.1%
+  1.2  exact                +6.5%           +17.0%           +10.1%           +15.9%           +36.3%           +57.1%
+  1.2  fcfs                 +8.2%           +15.3%           +16.1%           +16.0%           +45.1%           +57.1%
+  1.2  greedy               +5.0%           +14.5%           +15.5%           +14.8%           +41.4%           +57.1%
+  2.0  agirlik             -15.4%           -33.8%            +5.3%            -3.1%           -32.5%           +15.1%
+  2.0  exact               -15.0%           -32.2%            +6.3%            -2.9%           -32.3%           +15.6%
+  2.0  fcfs                 -6.3%           -31.4%            +8.5%            +0.6%           -27.4%           +22.0%
+  2.0  greedy               +4.6%           -32.3%            +4.7%           +10.9%           -33.1%           +19.7%
+-- ayni olcutler, tumu (karsilastirma icin)
+  rho  yontem              is ort           is med           is P95           ia ort           ia med           ia P95
+  0.8  agirlik             +31.4%           +34.4%           +25.6%           +62.4%           +66.1%           +73.7%
+  0.8  exact               +30.9%           +32.9%           +25.0%           +62.2%           +72.4%           +80.0%
+  0.8  fcfs                +31.8%           +31.8%           +26.2%           +59.3%           +70.2%           +75.8%
+  0.8  greedy              +34.8%           +33.5%           +28.7%           +62.9%           +69.3%           +76.7%
+  1.2  agirlik             +11.0%           +24.0%           +27.0%           +24.7%           +35.7%           +58.0%
+  1.2  exact               +12.6%           +19.5%           +27.2%           +27.0%           +37.5%           +77.8%
+  1.2  fcfs                +14.0%           +12.6%           +25.3%           +27.6%           +45.4%           +77.7%
+  1.2  greedy              +11.1%           +15.9%           +29.5%           +28.6%           +41.7%           +77.6%
+  2.0  agirlik             -11.4%           -33.5%            +9.4%            +0.6%           -32.8%           +21.0%
+  2.0  exact               -10.7%           -32.4%            +8.2%            +1.1%           -32.4%           +21.0%
+  2.0  fcfs                 -0.6%           -31.2%           +11.3%            +8.2%           -27.1%           +23.7%
+  2.0  greedy               +8.9%           -32.2%            +9.8%           +19.3%           -33.0%           +24.7%
+  cikarilan: is akisi medyan 18, is medyan 114 (gorev basina)
+
+== 9. Ayrinti: gun 93, rho 0.8, agirlik kurali ==
+  is: 3,861; cok dugumlu is akisi: 579; son bitis S0 7.4 gun, S2 26.5 gun (ilk gelisin gun basindan)
+  S0: F_w medyan 11,411 sn, P95 407,146; en uzun %1 is akisi (6) toplam F_w'nin %11.6'i; F/LB <= 1,05 olanlar %27.1; F/LB medyan 1.33; LB = 0: 0
+  S2: F_w medyan 26,278 sn, P95 735,125; en uzun %1 is akisi (6) toplam F_w'nin %15.7'i; F/LB <= 1,05 olanlar %70.6; F/LB medyan 1.00; LB = 0: 0
+  LB'si en buyuk 5 is akisi (S2): n=7, LB 627.4 sa, F 627.4 sa; n=16, LB 612.6 sa, F 612.6 sa; n=8, LB 558.3 sa, F 558.3 sa; n=9, LB 459.4 sa, F 459.4 sa; n=3, LB 405.5 sa, F 405.5 sa
+  Kullaniciya gore is basina ortalama akis ve toplam bekleme (S - r) (sn): S0 -> S2 (fark)
+    diger kullanicilar   ( 2,860 is): akis     49,759 ->     86,877 (+74.6%); bekleme      2,164 ->     41,197
+    en yogun kullanici   ( 1,001 is): akis      6,648 ->     14,306 (+115.2%); bekleme          0 ->      8,112
+  G = 0 grup boyutuna gore is basina ortalama akis (sn): S0 -> S2 (fark)
+    grup 1         (   855 is):     46,432 ->     41,142 (-11.4%)
+    grup 2-10      (   197 is):     11,837 ->     18,370 (+55.2%)
+    grup 11-100    ( 1,309 is):     72,211 ->    150,070 (+107.8%)
+    grup 101-1000  ( 1,500 is):      8,273 ->     18,368 (+122.0%)
+  Hazir kuyruk, gelis penceresi (ortalama / en buyuk / alan is x sa): S0 26.9 / 241 / 646; S2 10.9 / 135 / 261
+  Hazir kuyruk, ortak aralik 24.0 gun (ortalama / en buyuk / alan): S0 3.0 / 241 / 1,719; S2 0.5 / 135 / 272
+
+== 9. Ayrinti: gun 274, rho 2.0, agirlik kurali ==
+  is: 9,033; cok dugumlu is akisi: 1,934; son bitis S0 8.4 gun, S2 21.5 gun (ilk gelisin gun basindan)
+  S0: F_w medyan 66,768 sn, P95 172,277; en uzun %1 is akisi (19) toplam F_w'nin %3.5'i; F/LB <= 1,05 olanlar %3.5; F/LB medyan 115.49; LB = 0: 0
+  S2: F_w medyan 25,141 sn, P95 216,013; en uzun %1 is akisi (19) toplam F_w'nin %8.2'i; F/LB <= 1,05 olanlar %2.6; F/LB medyan 18.11; LB = 0: 0
+  LB'si en buyuk 5 is akisi (S2): n=5, LB 496.0 sa, F 505.9 sa; n=4, LB 334.1 sa, F 344.0 sa; n=5, LB 147.9 sa, F 150.3 sa; n=2, LB 140.0 sa, F 142.5 sa; n=2, LB 84.0 sa, F 84.0 sa
+  Kullaniciya gore is basina ortalama akis ve toplam bekleme (S - r) (sn): S0 -> S2 (fark)
+    diger kullanicilar   ( 5,356 is): akis     63,454 ->     22,044 (-65.3%); bekleme     60,164 ->     18,672
+    en yogun kullanici   ( 3,677 is): akis     74,616 ->     74,304 (-0.4%); bekleme     42,048 ->     44,116
+  G = 0 grup boyutuna gore is basina ortalama akis (sn): S0 -> S2 (fark)
+    grup 1         (   829 is):     64,300 ->     28,036 (-56.4%)
+    grup 2-10      ( 5,332 is):     69,525 ->     51,723 (-25.6%)
+    grup 11-100    ( 2,872 is):     66,230 ->     32,120 (-51.5%)
+  Hazir kuyruk, gelis penceresi (ortalama / en buyuk / alan is x sa): S0 4,521.3 / 6,185 / 108,512; S2 930.5 / 2,568 / 22,332
+  Hazir kuyruk, ortak aralik 14.7 gun (ortalama / en buyuk / alan): S0 376.1 / 6,185 / 132,458; S2 63.7 / 2,568 / 22,420

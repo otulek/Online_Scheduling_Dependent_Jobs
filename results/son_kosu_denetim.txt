@@ -1,0 +1,12 @@
+Klasorler:
+  klasor            kenar  DAG tohumu                                     yontemler  sim. tohumlari  gorev  is tablosu
+  son_s0              yok           0                     agirlik,exact,fcfs,greedy             [0]    144         144
+  son_s2_t0           075           0              agirlik,exact,fcfs,greedy,ky,lpt             [0]    216         216
+  son_s2_t1           075           1              agirlik,exact,fcfs,greedy,ky,lpt             [0]    216         216
+  son_s2_t2           075           2              agirlik,exact,fcfs,greedy,ky,lpt             [0]    216         216
+  son_s2_t3           075           3              agirlik,exact,fcfs,greedy,ky,lpt             [0]    216         216
+  son_s2_t4           075           4              agirlik,exact,fcfs,greedy,ky,lpt             [0]    216         216
+A. Ayarlar ayni (classes, ndays, jitter, tahmin, politika, esitlik_tol, bilgi, cap, K, ls_tur; pencere koku): 6 klasor.
+B. VM havuzu: 1224 gorev kaydinda VM sayisi ve nominal yuk, kuralla yeniden kurulan havuzla ayni (36 (gun, rho)).
+C. Girdiler (is kumesi, gelis, tahmin, gercek sure): 1224 is tablosu, 36 (gun, rho, tohum) grubunda ayni; 1224 is tablosunda hizlar havuzun hizlari.
+Butun denetimler gecti.

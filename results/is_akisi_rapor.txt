@@ -1,0 +1,74 @@
+Is akisi uretimi. Tablolar: https://github.com/All-less/trace-generator @ 5a68931; tohum 0
+Gunler (351), is 5,836,503
+
+== Boyut ==
+  P(boyut <=  1): hedef 0.383  cekilen 0.384  gerceklesen 0.528
+  P(boyut <=  2): hedef 0.587  cekilen 0.588  gerceklesen 0.721
+  P(boyut <=  3): hedef 0.715  cekilen 0.716  gerceklesen 0.824
+  P(boyut <=  5): hedef 0.838  cekilen 0.839  gerceklesen 0.917
+  P(boyut <= 10): hedef 0.949  cekilen 0.949  gerceklesen 0.980
+  P(boyut <= 20): hedef 0.991  cekilen 0.991  gerceklesen 0.997
+  grup sonunda kesilen is akisi: %23.0
+  tek dugumlu is akislarindaki is payi: %21.9
+  Is agirlikli: P(bir isin dustugu is akisinin boyutu <= k)  [hedef: Alibaba gorev agirlikli]
+    k =  1: hedef 0.113  gerceklesen 0.219  (grup boyutu <= k: 0.072)
+    k =  2: hedef 0.233  gerceklesen 0.378  (grup boyutu <= k: 0.106)
+    k =  3: hedef 0.346  gerceklesen 0.507  (grup boyutu <= k: 0.131)
+    k =  5: hedef 0.507  gerceklesen 0.676  (grup boyutu <= k: 0.212)
+    k = 10: hedef 0.747  gerceklesen 0.866  (grup boyutu <= k: 0.335)
+    k = 20: hedef 0.920  gerceklesen 0.966  (grup boyutu <= k: 0.488)
+  Tek dugumlu is akislarinin kaynagi (is sayisi; toplam 1,278,051): tek isli grup 422,261 (%7.2 is), boyut 1 cekildi 765,462 (%13.1), grup sonunda 1'e kesildi 90,328 (%1.5)
+  LV duzey cekimi: 1,134,904; reddedilen duzey cekimi (cpl'yi asan): 161 (%0.014); etkilenen benzersiz dugum: 142
+  (UYARLAMA: yayimlanmis kod cpl'yi asan duzeyi ele almaz; burada reddedilip yeniden cekilir.)
+
+== Yapi (>= 2 dugumlu is akislari) ==
+  uretilen, k = 0.75: is akisi 2,418,590, dugum 5,836,503; >= 2 dugumlu 1,140,539 (4,558,452 dugum)
+    kenar / dugum (>=2)            : 0.797
+    en uzun yol (dugum)            : p50=3 p90=5 p99=8
+    gerceklesen < cekilen cpl      : %0.0 is akisi; ortalama fark 0.00
+    kok dugum payi                 : %35.9  (tek kok: %78.7 is akisi)
+    izole dugum payi               : %1.93  (izole dugumu olan is akisi %4.62)
+    kenarsiz graf                  : %1.43 is akisi (44,826 dugum)
+    maks. giris / cikis derecesi   : p50=1 p90=2 p99=4 / p50=1 p90=2 p99=3
+  uretilen, k = 1.00: is akisi 2,418,590, dugum 5,836,503; >= 2 dugumlu 1,140,539 (4,558,452 dugum)
+    kenar / dugum (>=2)            : 0.811
+    en uzun yol (dugum)            : p50=3 p90=5 p99=8
+    gerceklesen < cekilen cpl      : %0.0 is akisi; ortalama fark 0.00
+    kok dugum payi                 : %35.1  (tek kok: %79.3 is akisi)
+    izole dugum payi               : %1.79  (izole dugumu olan is akisi %4.28)
+    kenarsiz graf                  : %1.43 is akisi (44,826 dugum)
+    maks. giris / cikis derecesi   : p50=1 p90=2 p99=4 / p50=1 p90=2 p99=4
+  Zorunlu kontroller gecti: is kumeleri esit; 0.75 kenarlari 1.00'in alt kumesi; en uzun yol = cpl.
+  Alibaba ornegi: DAG adli gorevi olan 3,178 is; dislanan: eksik ebeveyn 0, yinelenen gorev numarasi 0, dongu 0, sayisal olmayan ek (or. _Stg8) 3, sonu '_' ile biten (kesik olabilir) 2
+  Alibaba ornegi (batch_task, DAG adli gorevler): is akisi 3,173, dugum 11,957; >= 2 dugumlu 2,053 (10,837 dugum)
+    kenar / dugum (>=2)            : 0.864
+    en uzun yol (dugum)            : p50=3 p90=6 p99=10
+    kok dugum payi                 : %38.3  (tek kok: %57.9 is akisi)
+    izole dugum payi               : %1.08  (izole dugumu olan is akisi %1.90)
+    kenarsiz graf                  : %0.97 is akisi (55 dugum)
+    maks. giris / cikis derecesi   : p50=1 p90=3 p99=8 / p50=1 p90=2 p99=5
+
+== Ureticinin uygunlugu: Alibaba ornegindeki boyutlarla uretim (5 tekrar, ayri tohum) ==
+  uretilen (Alibaba boyutlari), k = 0.75: is akisi 10,265, dugum 54,185; >= 2 dugumlu 10,265 (54,185 dugum)
+    kenar / dugum (>=2)            : 0.880
+    en uzun yol (dugum)            : p50=3 p90=6 p99=9
+    gerceklesen < cekilen cpl      : %0.0 is akisi; ortalama fark 0.00
+    kok dugum payi                 : %34.1  (tek kok: %69.8 is akisi)
+    izole dugum payi               : %2.09  (izole dugumu olan is akisi %7.13)
+    kenarsiz graf                  : %1.15 is akisi (377 dugum)
+    maks. giris / cikis derecesi   : p50=1 p90=3 p99=5 / p50=1 p90=2 p99=3
+  uretilen (Alibaba boyutlari), k = 1.00: is akisi 10,265, dugum 54,185; >= 2 dugumlu 10,265 (54,185 dugum)
+    kenar / dugum (>=2)            : 0.910
+    en uzun yol (dugum)            : p50=3 p90=6 p99=9
+    gerceklesen < cekilen cpl      : %0.0 is akisi; ortalama fark 0.00
+    kok dugum payi                 : %32.6  (tek kok: %70.8 is akisi)
+    izole dugum payi               : %1.88  (izole dugumu olan is akisi %6.47)
+    kenarsiz graf                  : %1.15 is akisi (377 dugum)
+    maks. giris / cikis derecesi   : p50=1 p90=3 p99=5 / p50=1 p90=2 p99=4
+  boyuta gore (Alibaba / uretilen k = 0.75): tek koklu is akisi, izole dugumlu is akisi, ortalama en uzun yol
+    n =  2 ( 653 DAG): % 98 / % 98   %  2 / %  2   1.98 / 1.98
+    n =  3 ( 381 DAG): % 76 / % 86   %  3 / %  1   2.73 / 2.74
+    n =  4 ( 238 DAG): % 59 / % 76   %  3 / %  4   3.41 / 3.36
+    n =  5 ( 209 DAG): % 20 / % 60   %  2 / %  8   3.68 / 3.68
+    n =  8 (  61 DAG): % 25 / % 31   %  0 / % 13   4.85 / 4.85
+    n = 12 (  34 DAG): %  6 / % 10   %  0 / % 20   6.15 / 5.32

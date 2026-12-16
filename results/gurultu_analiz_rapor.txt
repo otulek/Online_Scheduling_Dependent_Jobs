@@ -1,0 +1,70 @@
+Klasor gurultu_t0; DAG tohumu 0; simulasyon tohumlari [0, 1, 2, 3, 4]; 18 (gun, rho); yontemler ['ky', 'lpt', 'agirlik']; denetimler gecti; tohum 0 eski kosularla birebir ayni (54 is tablosu).
+
+== 0. Sarsinti (gerceklesen sarsilmis / ozgun gercek sure, ozgun suresi >= 1 sn olan islerde; tohum 1.., gorev basina; (gun, rho, tohum) arasinda en kucuk - en buyuk) ==
+  oran medyani                         0.99977 - 1.00006
+  oran ortalamasi                      0.99900 - 1.00012
+  log oran ortalamasi                 -0.00104 - 0.00007
+  log oran sd                          0.00930 - 0.01006
+  oran P1                              0.97585 - 0.97783
+  oran P99                             1.02209 - 1.02399
+  ust sinira kirpilan is payi          0.00213 - 0.11646
+  kirpilan islerin is suresi payi      0.00601 - 0.43433
+  alt sinira (1 sn) kirpilan is payi   0.00000 - 0.00000
+  ozgun suresi 1 sn alti (orana katilmaz)   0.00000 - 0.00000
+
+== 1. Yontemin kendi duyarliligi: (tohum s - tohum 0) / tohum 0, % ==
+  Her (pencere, rho) icin tohumlar 1.. arasindaki en kucuk ve en buyuk degisim; tabloda pencereler arasi medyan ve en buyuk |degisim|.
+  rho  yontem                ia medyan                ia P95                ia ort                is ort             is medyan                is P95
+  0.8  ky              [-0.3,+0.5] 1.8       [-0.8,+0.7] 1.7       [-0.2,+0.0] 0.4       [-0.2,+0.0] 0.6       [-0.3,+0.3] 0.8       [-0.1,+0.3] 0.9
+  0.8  lpt             [-0.4,+0.5] 2.3       [-0.2,+0.7] 1.5       [-0.2,+0.1] 0.5       [-0.2,+0.1] 0.5       [-0.4,+0.1] 1.0       [-0.1,+0.2] 1.1
+  0.8  agirlik         [-0.3,+0.5] 2.9       [-0.6,+0.2] 3.3       [-0.2,+0.1] 0.5       [-0.3,-0.0] 0.5       [-0.6,-0.0] 0.8       [-0.3,+0.2] 1.4
+  1.2  ky              [-0.3,+0.4] 1.5       [-0.8,+0.0] 1.4       [-0.2,+0.0] 0.5       [-0.2,-0.0] 0.8       [-0.2,+0.3] 0.7       [-0.2,+0.2] 0.8
+  1.2  lpt             [-0.4,+0.4] 1.3       [-0.1,+0.6] 0.9       [-0.2,+0.0] 0.5       [-0.2,-0.0] 0.5       [-0.4,+0.2] 1.0       [-0.5,+0.2] 1.3
+  1.2  agirlik         [-0.6,+0.0] 4.9       [-0.5,+0.3] 2.0       [-0.2,+0.1] 0.4       [-0.1,+0.1] 0.3      [-0.5,+1.1] 10.2       [-0.3,+0.1] 1.2
+  2.0  ky              [-1.1,+0.3] 7.1       [-0.6,+0.3] 1.1       [-0.3,-0.1] 1.2       [-0.3,+0.0] 1.0       [-0.5,+0.5] 8.6       [-0.1,+0.1] 0.7
+  2.0  lpt             [-1.4,-0.1] 4.6       [-0.6,+0.3] 6.6       [-0.4,-0.1] 0.9       [-0.2,+0.0] 1.0       [-0.7,+0.1] 2.7       [-0.1,+0.2] 5.0
+  2.0  agirlik         [-1.6,+0.4] 3.6       [-0.5,+0.8] 3.3       [-0.2,+0.0] 1.0       [-0.1,+0.1] 0.8       [-1.6,-0.0] 3.1       [-0.3,+0.6] 4.7
+
+== 2. Eslestirilmis fark ky - ref (%; her tohumda ayri; + = ky daha kotu) ==
+-- ky - lpt: pencereler arasi medyan, tohum basina; [tohumlar arasi en kucuk, en buyuk]
+  rho  olcut            s0      s1      s2      s3      s4            aralik   pencere ici yayilim (med)   isaret korunan pencere
+  0.8  ia medyan     -0.7%   -0.7%   -0.2%   -0.5%   -0.1%      [-0.7, -0.1]                       1.20%                      6/6
+  0.8  ia P95        -0.0%   -0.3%   -0.2%   -0.2%   -0.1%      [-0.3, -0.0]                       0.79%                      3/6
+  0.8  ia ort        +0.0%   +0.0%   -0.0%   -0.0%   +0.0%      [-0.0, +0.0]                       0.19%                      6/6
+  0.8  is ort        -0.3%   -0.4%   -0.4%   -0.5%   -0.4%      [-0.5, -0.3]                       0.20%                      6/6
+  0.8  is medyan     -1.3%   -1.2%   -1.3%   -1.2%   -1.2%      [-1.3, -1.2]                       0.63%                      5/6
+  0.8  is P95        -1.6%   -1.2%   -1.7%   -0.7%   -1.9%      [-1.9, -0.7]                       0.49%                      5/6
+  1.2  ia medyan     +3.3%   +4.0%   +3.1%   +3.7%   +3.2%      [+3.1, +4.0]                       1.39%                      6/6
+  1.2  ia P95        +0.0%   +0.0%   +0.0%   +0.0%   +0.0%      [+0.0, +0.0]                       1.04%                      5/6
+  1.2  ia ort        +0.1%   +0.2%   +0.2%   +0.2%   +0.1%      [+0.1, +0.2]                       0.27%                      4/6
+  1.2  is ort        -0.5%   -0.7%   -0.7%   -0.7%   -0.7%      [-0.7, -0.5]                       0.26%                      5/6
+  1.2  is medyan     +0.1%   -0.0%   -0.4%   -0.3%   -0.0%      [-0.4, +0.1]                       0.94%                      6/6
+  1.2  is P95        -2.6%   -1.9%   -3.1%   -3.0%   -2.6%      [-3.1, -1.9]                       0.63%                      5/6
+  2.0  ia medyan    +12.1%  +12.2%  +11.6%  +12.6%  +11.8%    [+11.6, +12.6]                       1.40%                      5/6
+  2.0  ia P95        -3.4%   -3.0%   -3.1%   -3.6%   -3.2%      [-3.6, -3.0]                       0.71%                      5/6
+  2.0  ia ort        +2.7%   +2.8%   +2.5%   +2.6%   +2.7%      [+2.5, +2.8]                       0.35%                      6/6
+  2.0  is ort        -0.8%   -0.7%   -0.8%   -0.7%   -0.8%      [-0.8, -0.7]                       0.19%                      6/6
+  2.0  is medyan     +2.4%   +2.2%   +2.7%   +2.9%   +2.8%      [+2.2, +2.9]                       1.37%                      6/6
+  2.0  is P95        -5.6%   -5.6%   -5.6%   -5.6%   -5.7%      [-5.7, -5.6]                       0.67%                      5/6
+  'pencere ici yayilim' = ayni pencerede tohumlar arasi d_s'nin en buyuk - en kucuk farki (puan); 'isaret korunan' = d_s'nin butun tohumlarda ayni isaretli oldugu pencere sayisi.
+-- ky - agirlik: pencereler arasi medyan, tohum basina; [tohumlar arasi en kucuk, en buyuk]
+  rho  olcut            s0      s1      s2      s3      s4            aralik   pencere ici yayilim (med)   isaret korunan pencere
+  0.8  ia medyan     -0.9%   -1.0%   -0.8%   -0.6%   -0.4%      [-1.0, -0.4]                       1.45%                      5/6
+  0.8  ia P95        -0.5%   -0.2%   -0.1%   -0.8%   -0.2%      [-0.8, -0.1]                       1.49%                      3/6
+  0.8  ia ort        -0.3%   -0.2%   -0.4%   -0.4%   -0.2%      [-0.4, -0.2]                       0.10%                      5/6
+  0.8  is ort        -0.4%   -0.4%   -0.5%   -0.5%   -0.4%      [-0.5, -0.4]                       0.19%                      5/6
+  0.8  is medyan     -1.4%   -1.3%   -1.3%   -1.9%   -1.3%      [-1.9, -1.3]                       0.73%                      5/6
+  0.8  is P95        -2.2%   -2.2%   -1.8%   -1.8%   -1.5%      [-2.2, -1.5]                       0.45%                      5/6
+  1.2  ia medyan     -1.9%   -2.1%   -2.1%   -1.4%   -2.1%      [-2.1, -1.4]                       1.55%                      5/6
+  1.2  ia P95        -0.0%   -0.0%   -0.0%   +0.0%   -0.0%      [-0.0, +0.0]                       1.19%                      5/6
+  1.2  ia ort        +0.4%   +0.5%   +0.5%   +0.4%   +0.4%      [+0.4, +0.5]                       0.20%                      6/6
+  1.2  is ort        -0.2%   -0.4%   -0.5%   -0.5%   -0.5%      [-0.5, -0.2]                       0.36%                      5/6
+  1.2  is medyan     -1.1%   -1.3%   -1.2%   -1.0%   -1.0%      [-1.3, -1.0]                       2.26%                      6/6
+  1.2  is P95        -2.1%   -2.2%   -2.6%   -1.8%   -2.4%      [-2.6, -1.8]                       0.44%                      5/6
+  2.0  ia medyan     +3.7%   +4.0%   +3.8%   +4.0%   +3.1%      [+3.1, +4.0]                       3.03%                      5/6
+  2.0  ia P95        +0.0%   +0.1%   +0.1%   +0.2%   +0.2%      [+0.0, +0.2]                       1.02%                      6/6
+  2.0  ia ort        +3.3%   +2.6%   +2.7%   +3.0%   +2.9%      [+2.6, +3.3]                       0.58%                      5/6
+  2.0  is ort        +0.2%   -0.1%   +0.1%   +0.1%   +0.1%      [-0.1, +0.2]                       0.50%                      4/6
+  2.0  is medyan     +1.9%   +1.8%   +2.1%   +2.3%   +1.8%      [+1.8, +2.3]                       1.31%                      6/6
+  2.0  is P95        -0.1%   -0.1%   -0.4%   -0.4%   -0.1%      [-0.4, -0.1]                       0.93%                      4/6
+  'pencere ici yayilim' = ayni pencerede tohumlar arasi d_s'nin en buyuk - en kucuk farki (puan); 'isaret korunan' = d_s'nin butun tohumlarda ayni isaretli oldugu pencere sayisi.
