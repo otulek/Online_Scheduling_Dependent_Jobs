@@ -1,0 +1,5 @@
+is 4,254, task 14,450, instance 1,153,947
+DAG adli task payi %83.6
+kenar 9,388 (2,034 is)
+gorev duzeyi, 9,315 kenar: cocuk ebeveyn bitmeden basliyor %77.6 (medyan 8 sn once); cocuk ebeveynden sonra basliyor %98.5
+instance duzeyi, 9,329 kenar: cocugun ilk instance'i ebeveynin son instance'i bitmeden basliyor %51.8; bunlarin %97.8'inde ebeveynin hicbir instance'i bitmemis

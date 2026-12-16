@@ -1,0 +1,21 @@
+is akisi 3,552, gorev 121,891, kullanici 1, site 24
+is akisi gonderim araligi: 2006-09-19 22:37:54.716000 - 2007-10-24 03:18:18.716000 (399 gun)
+gorev sayisi/is akisi: medyan 8 en buyuk 1203 tek gorevli 897
+gonderim = baslangic: %100.0 | wait_time != 0: %100.0
+runtime alani 0 olan gorev: 10240 | ts_end = ts_start olan: 9976
+memory_requested: tekil degerler [np.float64(-1.0)]
+disk_space_requested: tekil degerler [np.float64(-1.0)]
+resource_used: tekil degerler [np.int64(-1)]
+energy_consumption: tekil degerler [np.int64(-1)]
+tahmin/walltime alani: yok
+kenar 139,751, gorev kumesi disina isaret eden 0
+ayni is akisi icinde: %100.0
+kayitli yonle ebeveyn, cocuk bittikten sonra basliyor (ps >= ce): %82.7
+kayitli yonle tutarli (cs >= pe): %0.9
+cakisan: %16.4
+Spearman(ilk gorev baslangici, is akisi gonderimi), 3,552 is akisi = -0.020
+Spearman(medyan gorev baslangici, is akisi gonderimi), 3,552 is akisi = 0.107
+Spearman(son gorev bitisi, is akisi gonderimi), 3,552 is akisi = 0.222
+Spearman(gorev baslangici, is akisi gonderimi), gorev duzeyi = 0.097
+kayitli zamanlarla ayni anda calisan en fazla gorev: 25159
+gorev suresi medyan 20330.0 en buyuk 21545517 (birim belirsiz)
