@@ -4,9 +4,9 @@ The traces are **not** redistributed in this repository. Obtain them from the or
 
 | File | Source | Used for |
 |---|---|---|
-| `METACENTRUM-2023.swf` | MetaCentrum 2023 workload trace — **[add the exact download URL]** | All experiments |
+| `METACENTRUM-2023.swf` | MetaCentrum 2023 workload trace | All experiments |
 | `spar/data/distributions/` | https://github.com/All-less/trace-generator, commit `5a68931` (MIT) | Generator tables (`code/tablolari_aktar.py`) |
-| ASKALON Old workload (`tasks.parquet`, `task-states.parquet`, `workflows.parquet`) | Workflow Trace Archive — **[add URL / workload name]** | Section 4 check only |
+| ASKALON Old workload (`tasks.parquet`, `task-states.parquet`, `workflows.parquet`) | Workflow Trace Archive | Section 4 check only |
 | `batch_instance.csv`, `batch_task.csv` | Alibaba cluster-trace-v2018, https://github.com/alibaba/clusterdata | Section 4 check only |
 
 ## Checksums
