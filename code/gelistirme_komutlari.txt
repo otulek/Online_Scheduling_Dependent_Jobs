@@ -1,0 +1,86 @@
+# --- Section 4: workflow structures. Development windows, DAG seeds 0-4
+# dag_gelistirme
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @secilen_pencereler.txt --out dag_gelistirme --tohum 0 --yaz
+# dag_gelistirme_t1
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @secilen_pencereler.txt --out dag_gelistirme_t1 --tohum 1 --yaz
+# dag_gelistirme_t2
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @secilen_pencereler.txt --out dag_gelistirme_t2 --tohum 2 --yaz
+# dag_gelistirme_t3
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @secilen_pencereler.txt --out dag_gelistirme_t3 --tohum 3 --yaz
+# dag_gelistirme_t4
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @secilen_pencereler.txt --out dag_gelistirme_t4 --tohum 4 --yaz
+
+# --- Section 4: structural profile on the 351 non-test days (Table 1, is_akisi_rapor.txt). Reconstructed from the usage note in is_akisi.py; --alibaba adds the Alibaba comparison.
+# is_akisi_profil
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler test_disi --out is_akisi_profil --alibaba ornek_task.csv
+
+# --- Section 6: implementation consistency check (S0 on day 211 at rho = 0.8 and 1.2)
+# dogrula_eski
+python dogrulama.py --days 211 --ndays 1 --rho 0.8,1.2 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,agirlik,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --workers 5 --out dogrula_eski
+
+# --- Section 7: development, S0 (run once; 'yerel' = local search, S0 only)
+# pilot_s0
+python dogrulama.py --trace METACENTRUM-2023.swf --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,yerel,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --dag dag_gelistirme --kenar yok --workers 5 --out pilot_s0
+
+# --- Section 7.1-7.3: development, S2 with the four common policies, DAG seeds 0-4
+# pilot_s2
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme --kenar 075 --olcum-yok --workers 5 --out pilot_s2
+# pilot_s2_t1
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t1 --kenar 075 --olcum-yok --workers 5 --out pilot_s2_t1
+# pilot_s2_t2
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t2 --kenar 075 --olcum-yok --workers 5 --out pilot_s2_t2
+# pilot_s2_t3
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t3 --kenar 075 --olcum-yok --workers 5 --out pilot_s2_t3
+# pilot_s2_t4
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t4 --kenar 075 --olcum-yok --workers 5 --out pilot_s2_t4
+
+# --- Section 7.4: development, CP and LPT, DAG seeds 0-4
+# ky_s2_t0
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme --kenar 075 --olcum-yok --workers 5 --out ky_s2_t0
+# ky_s2_t1
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t1 --kenar 075 --olcum-yok --workers 5 --out ky_s2_t1
+# ky_s2_t2
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t2 --kenar 075 --olcum-yok --workers 5 --out ky_s2_t2
+# ky_s2_t3
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t3 --kenar 075 --olcum-yok --workers 5 --out ky_s2_t3
+# ky_s2_t4
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme_t4 --kenar 075 --olcum-yok --workers 5 --out ky_s2_t4
+
+# --- Section 7.5: conditional slow-VM preference built on CP (kc0 = CP, kc10 / kc25 = 10% / 25% thresholds)
+# kc_s2_t0
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners kc0,kc10,kc25 --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme --kenar 075 --olcum-yok --workers 5 --out kc_s2_t0
+
+# --- Section 7.6: runtime perturbation (five simulation seeds, jitter 0.01)
+# gurultu_t0
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 5 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners ky,lpt,agirlik --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme --kenar 075 --olcum-yok --workers 5 --out gurultu_t0
+
+# --- Section 7.6: edge density, k = 1.00
+# k100_s2_t0
+python dogrulama.py --days @secilen_pencereler.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners ky,lpt,agirlik --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok pilot_s0 --dag dag_gelistirme --kenar 100 --olcum-yok --workers 5 --out k100_s2_t0
+
+# --- Section 4: test-window workflow structures, DAG seeds 0-4 (also in son_test.bat)
+# dag_test_t0
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @test_pencereleri.txt --out dag_test_t0 --tohum 0 --yaz --test-izni
+# dag_test_t1
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @test_pencereleri.txt --out dag_test_t1 --tohum 1 --yaz --test-izni
+# dag_test_t2
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @test_pencereleri.txt --out dag_test_t2 --tohum 2 --yaz --test-izni
+# dag_test_t3
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @test_pencereleri.txt --out dag_test_t3 --tohum 3 --yaz --test-izni
+# dag_test_t4
+python is_akisi.py METACENTRUM-2023.swf --tablo alibaba_dag_tablolari.json --gunler @test_pencereleri.txt --out dag_test_t4 --tohum 4 --yaz --test-izni
+
+# --- Section 8: final test (also in son_test.bat)
+# son_s0
+python dogrulama.py --trace METACENTRUM-2023.swf --days @test_pencereleri.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --dag dag_test_t0 --kenar yok --olcum-yok --workers 5 --out son_s0
+# son_s2_t0
+python dogrulama.py --days @test_pencereleri.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact,ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok son_s0 --dag dag_test_t0 --kenar 075 --olcum-yok --workers 5 --out son_s2_t0
+# son_s2_t1
+python dogrulama.py --days @test_pencereleri.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact,ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok son_s0 --dag dag_test_t1 --kenar 075 --olcum-yok --workers 5 --out son_s2_t1
+# son_s2_t2
+python dogrulama.py --days @test_pencereleri.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact,ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok son_s0 --dag dag_test_t2 --kenar 075 --olcum-yok --workers 5 --out son_s2_t2
+# son_s2_t3
+python dogrulama.py --days @test_pencereleri.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact,ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok son_s0 --dag dag_test_t3 --kenar 075 --olcum-yok --workers 5 --out son_s2_t3
+# son_s2_t4
+python dogrulama.py --days @test_pencereleri.txt --ndays 1 --rho 0.8,1.2,2.0 --classes 1.0:0.5,1.5:0.3,2.0:0.2 --seeds 1 --jitter 0.01 --K 12 --cap 600 --save-jobs --bilgi tahmin --planners fcfs,greedy,agirlik,exact,ky,lpt --ls-tur 50 --ls-ms 0.0 --tahmin tahmin_gonderim.csv.gz --pencere-kok son_s0 --dag dag_test_t4 --kenar 075 --olcum-yok --workers 5 --out son_s2_t4
+
